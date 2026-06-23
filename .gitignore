@@ -1,0 +1,12 @@
+# Python virtualenv (the ./loft launcher recreates this on first run)
+.venv/
+__pycache__/
+*.pyc
+
+# Local tooling / OS cruft
+.claude/
+.DS_Store
+
+# Generated scrape output (data, not source)
+*.csv
+*.json

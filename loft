@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Launcher for the LoftScraper terminal UI.
+#   ./loft            launch the interactive viewer (scrape with 'r')
+#   ./loft scrape ... pass remaining args straight to the CLI scraper
+# Bootstraps a local virtualenv on first run.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV="$DIR/.venv"
+PY="$VENV/bin/python"
+
+if [[ ! -x "$PY" ]]; then
+  echo "Setting up virtualenv (first run)…" >&2
+  python3 -m venv "$VENV"
+  "$VENV/bin/pip" install --quiet --upgrade pip
+  "$VENV/bin/pip" install --quiet -r "$DIR/requirements.txt"
+fi
+
+if [[ "${1:-}" == "scrape" ]]; then
+  shift
+  exec "$PY" "$DIR/loftscraper.py" "$@"
+fi
+
+exec "$PY" "$DIR/loft_tui.py" "$@"
